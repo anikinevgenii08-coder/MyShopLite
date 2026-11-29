@@ -1,0 +1,31 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Новый товар{% endblock %}
+
+{% block content %}
+<section class="panel form-page">
+    <h1>Новый товар</h1>
+    <p class="muted">После проверки товар будет сохранён в базе данных.</p>
+
+    <form method="post" class="form-card" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <ul class="errorlist">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="submit-button">Сохранить</button>
+    </form>
+</section>
+{% endblock %}

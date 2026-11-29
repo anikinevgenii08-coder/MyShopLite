@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Связаться{% endblock %}
+{% block content %}
+    <h1>Привет, {{ name|default:"Гость" }}!</h1>
+    <p>Уровень: {{ level }}</p>
+    <p>Первая тема: {{ skills.0 }}</p>
+    <ul class="skills">
+    {% for skill in skills %}
+        <li>{{ forloop.counter }}. {{ skill }}</li>
+    {% empty %}
+        <li>Список навыков пока пуст</li>
+    {% endfor %}
+    </ul>
+    {% if project_count > 1 %}
+        <p class="notice">Несколько проектов в портфолио</p>
+    {% elif project_count == 1 %}
+        <p class="notice">Первый проект готов</p>
+    {% else %}
+        <p class="notice">Собираю первый проект</p>
+    {% endif %}
+{% endblock %}

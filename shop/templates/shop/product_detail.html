@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<section class="panel product-detail">
+    <p class="product-category">{{ product.category.name }}</p>
+    <h1>{{ product.name }}</h1>
+    <p class="product-price">{{ product.price }} драм</p>
+    <p>На складе: {{ product.stock }}</p>
+    <a href="{% url 'shop:products' %}">← Вернуться в каталог</a>
+</section>
+{% endblock %}
