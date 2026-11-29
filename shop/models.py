@@ -12,7 +12,7 @@ class Product(models.Model):
         return self.name
 
 class LessonRequest(models.Model):
-    name=models.CharField(max_length=20)
+    name=models.CharField(max_length=80, validators=[MinLengthValidator(2)])
     email=models.EmailField(max_length=50)
     message=models.TextField(max_length=300,validators=[MinLengthValidator(20)])
     created_at=models.DateTimeField(auto_now_add=True)

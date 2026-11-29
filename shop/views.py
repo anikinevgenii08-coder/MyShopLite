@@ -8,7 +8,7 @@ def products(request):
         is_active=True, stock__gt=0
     ).order_by("price", "pk")
     if query:
-        products = Product.objects.filter(name__icontains=query)
+        products = products.filter(name__icontains=query)
     return render(request, "shop/products.html", {"products": products, "query": query})
 
 def products_create(request):
