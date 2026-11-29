@@ -14,7 +14,7 @@ class Product(models.Model):
 class LessonRequest(models.Model):
     name=models.CharField(max_length=20)
     email=models.EmailField(max_length=50)
-    message=models.TextField(max_length=300,validators=[MinValueValidator(20)])
+    message=models.TextField(max_length=300,validators=[MinLengthValidator(20)])
     created_at=models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return self.name

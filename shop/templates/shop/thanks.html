@@ -1,0 +1,9 @@
+{% extends "shop/base.html" %}
+{% block title %}Заявка сохранена{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Заявка сохранена</h1>
+    <a href="{% url 'shop:products' %}">Вернуться в каталог</a>
+</section>
+{% endblock %}
