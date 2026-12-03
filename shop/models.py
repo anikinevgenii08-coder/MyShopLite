@@ -6,6 +6,16 @@ class Product(models.Model):
     price=models.DecimalField(max_digits=10,decimal_places=2,validators=[MinValueValidator(0)])
     stock=models.PositiveIntegerField(default=0)
     is_active=models.BooleanField(default=True)
+
+    def clean_name(self):
+        name = self.cleaned_data["name"]
+        if name == None:
+            raise models.ValidationError("Поле обязательно для заполнения!")
+        for i in name:
+            if i.isdigit():
+                raise models.ValidationError("Имя не должно содержать числа!")
+        return name
+
     class Meta:
         constraints=[models.CheckConstraint(condition=models.Q(price__gte=0),name="product_price_nonnegative")]
     def __str__(self):

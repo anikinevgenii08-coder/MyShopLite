@@ -5,6 +5,7 @@ class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
         fields=["name","price","stock"]
+        labels = {"name": "Имя", "price": "Цена", "stock": "Кол-во на складе"}
 
 class LessonRequestForm(forms.ModelForm):
     class Meta:
